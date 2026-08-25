@@ -1,5 +1,5 @@
 # baremetal-spark
-Deploy and configure a spark cluster with postgres metastore, iceberg rest catalog and seaweedfs
+Deploy and configure a spark cluster with seaweedfs (leveraging built-in REST catalog)
 
 ## Requirements
 ### Local
