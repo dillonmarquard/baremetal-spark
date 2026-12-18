@@ -1,24 +1,34 @@
 services:
-  spark-iceberg:
-    build: spark-docker/.
-    image: marq/spark
-    container_name: spark-iceberg
+  spark-master:
+    image: apache/spark:4.1.2
+    container_name: spark-master
     command: "tail -f /dev/null"
+    # entrypoint: ["/opt/spark/sbin/start-master.sh"]
     depends_on:
-      - seaweed-fs
+      - seaweed
+      - nessie
     networks:
       - spark_net
     ports:
       - 7077:7077 # master endpoint
       - 8080:8080 # master ui
-      - 8081:8081 # worker ui
       - 4040:4040 # job ui
-    volumes:
-      - ./spark-docker/conf:/opt/spark/conf
-
-  seaweed-fs:
+  spark-worker:
+    image: apache/spark:4.1.2
+    container_name: spark-worker
+    command: "tail -f /dev/null"
+    # entrypoint: "/opt/spark/sbin/start-worker.sh spark://spark-master:7077"
+    depends_on:
+      - spark-master
+      - seaweed
+      - nessie
+    networks:
+      - spark_net
+    ports:
+      - 8081:8081 # worker ui
+  seaweed:
     image: chrislusf/seaweedfs:latest
-    container_name: seaweed-fs
+    container_name: seaweed
     networks:
       - spark_net
     ports:
@@ -33,6 +43,14 @@ services:
       - S3_TABLE_BUCKET=warehouse-bucket
     volumes:
       - seaweed_volume:/data
+
+  nessie:
+    image: projectnessie/nessie
+    container_name: nessie
+    networks:
+      - spark_net
+    ports:
+      - 19120:19120 # catalog port
 
 volumes:
   seaweed_volume:
