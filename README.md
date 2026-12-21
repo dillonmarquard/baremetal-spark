@@ -3,6 +3,10 @@ Deploy and configure a Spark cluster with Nessie and SeaweedFS
 
 ## Config
 * Spark 4.1.2
+* Iceberg 1.12.0 (latest)
+* AWS SDK 2.17.131
+* Nessie 0.110.2 (latest)
+* SeaweedFS 4.59 (latest)
 
 ## Requirements
 ### Local

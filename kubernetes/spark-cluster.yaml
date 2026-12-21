@@ -1,0 +1,49 @@
+apiVersion: spark.apache.org/v1
+kind: SparkCluster
+metadata:
+  name: spark-cluster
+  namespace: default
+spec:
+  runtimeVersions:
+    sparkVersion: "4.1.2"
+  clusterTolerations:
+    instanceConfig:
+      initWorkers: 1
+      minWorkers: 1
+      maxWorkers: 1
+  sparkConf:
+    spark.kubernetes.container.image: "apache/spark:4.1.2"
+    spark.master.ui.title: "Spark Cluster"
+    spark.master.rest.host: "0.0.0.0"
+    spark.ui.reverseProxy: "true"
+    spark.jars.packages: "org.apache.iceberg:iceberg-spark-runtime-4.1_2.13:1.12.0,org.apache.iceberg:iceberg-aws-bundle:1.12.0,org.projectnessie.nessie-integrations:nessie-spark-extensions-4.1_2.13:0.110.2"
+    spark.sql.catalogImplementation: in-memory
+    spark.sql.extensions: org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions,org.projectnessie.spark.extensions.NessieSparkSessionExtensions
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: spark-master-ui
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: spark-web.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: spark-cluster-master-svc
+                port:
+                  number: 8080
+    - host: spark-master.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: spark-cluster-master-svc
+                port:
+                  number: 7077

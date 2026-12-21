@@ -13,7 +13,6 @@ services:
     ports:
       - 7077:7077 # master endpoint
       - 8080:8080 # master ui
-      # - 4040:4040 # job ui
   
   spark-worker:
     image: apache/spark:4.1.2
@@ -34,8 +33,6 @@ services:
     image: apache/spark:4.1.2
     container_name: spark-driver-1
     command: "tail -f /dev/null"
-    depends_on:
-      - spark-master
     networks:
       - spark_net
     ports:
