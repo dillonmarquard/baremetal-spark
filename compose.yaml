@@ -2,8 +2,9 @@ services:
   spark-master:
     image: apache/spark:4.1.2
     container_name: spark-master
-    command: "tail -f /dev/null"
-    # entrypoint: ["/opt/spark/sbin/start-master.sh"]
+    entrypoint: ["/opt/spark/sbin/start-master.sh"]
+    environment:
+      - SPARK_NO_DAEMONIZE=true
     depends_on:
       - seaweed
       - nessie
@@ -12,12 +13,14 @@ services:
     ports:
       - 7077:7077 # master endpoint
       - 8080:8080 # master ui
-      - 4040:4040 # job ui
+      # - 4040:4040 # job ui
+  
   spark-worker:
     image: apache/spark:4.1.2
     container_name: spark-worker
-    command: "tail -f /dev/null"
-    # entrypoint: "/opt/spark/sbin/start-worker.sh spark://spark-master:7077"
+    entrypoint: "/opt/spark/sbin/start-worker.sh spark://spark-master:7077"
+    environment:
+      - SPARK_NO_DAEMONIZE=true
     depends_on:
       - spark-master
       - seaweed
@@ -26,6 +29,18 @@ services:
       - spark_net
     ports:
       - 8081:8081 # worker ui
+  
+  spark-driver-1:
+    image: apache/spark:4.1.2
+    container_name: spark-driver-1
+    command: "tail -f /dev/null"
+    depends_on:
+      - spark-master
+    networks:
+      - spark_net
+    ports:
+      - 4040:4040 # job ui
+  
   seaweed:
     image: chrislusf/seaweedfs:latest
     container_name: seaweed
