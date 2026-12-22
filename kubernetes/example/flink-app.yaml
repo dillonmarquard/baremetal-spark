@@ -1,0 +1,27 @@
+apiVersion: flink.apache.org/v1beta1
+kind: FlinkDeployment
+metadata:
+  name: statemachine-example
+spec:
+  image: flink:2.2
+  flinkVersion: v2_2
+  flinkConfiguration:
+    taskmanager.numberOfTaskSlots: 2
+  serviceAccount: flink
+  jobManager:
+    resources:
+      requests:
+        memory: "2048m"
+        cpu: "1"
+  taskManager:
+    resources:
+      requests:
+        memory: "2048m"
+        cpu: "1"
+  ingress:
+    template: "{{name}}.{{namespace}}.flink-web.localhost"
+    className: traefik
+  job:
+    jarURI: local:///opt/flink/examples/streaming/StateMachineExample.jar
+    parallelism: 2
+    upgradeMode: stateless
