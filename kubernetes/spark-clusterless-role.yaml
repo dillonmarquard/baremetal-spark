@@ -1,34 +1,4 @@
 apiVersion: v1
-kind: Pod
-metadata:
-  name: spark-pod
-  labels:
-    app: spark-app
-spec:
-  containers:
-    - name: spark-container
-      image: apache/spark:4.1.2
-      resources:
-        requests:
-          memory: "1G"
-          cpu: "250m"
-        limits:
-          memory: "2G"
-          cpu: "500m"
-      command: ["/bin/sh"]
-      args: ["-c", "tail -f /dev/null"]
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: spark-svc
-  namespace: default
-spec:
-  clusterIP: None          
-  selector:
-    app: spark-app
----
-apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: spark-act
@@ -41,7 +11,6 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["pods"]
-    # "deletecollection" is explicitly required for cleaning up multiple executors
     verbs: ["get", "list", "watch", "create", "delete", "deletecollection"] 
   - apiGroups: [""]
     resources: ["pods", "services", "configmaps", "persistentvolumeclaims"]

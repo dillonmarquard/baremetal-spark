@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nessie-svc
+spec:
+  selector:
+    app: nessie-app
+  ports:
+    - name: nessie-catalog-port
+      protocol: TCP
+      port: 19120
+      targetPort: catalog-port
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nessie-sfs
+spec:
+  selector:
+    matchLabels:
+      app: nessie-app
+  serviceName: nessie-svc
+  replicas: 1
+  minReadySeconds: 10
+  template:
+    metadata:
+      labels:
+        app: nessie-app
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: nessie-cnt
+        image: projectnessie/nessie:latest
+        ports:
+        - containerPort: 19120
+          name: catalog-port
