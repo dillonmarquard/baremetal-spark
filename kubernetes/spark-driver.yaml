@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spark-driver-headless
+  namespace: default
+spec:
+  clusterIP: None
+  selector:
+    app: spark-driver
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: spark-driver-pod
+  labels:
+    app: spark-driver
+spec:
+  serviceAccountName: spark-act # Driver pod only needs spark-act if you are using clusterless spark on k8s (otherwise comment out)
+  containers:
+    - name: spark-driver-container
+      image: apache/spark:4.1.2
+      resources:
+        requests:
+          memory: "1G"
+          cpu: "250m"
+        limits:
+          memory: "2G"
+          cpu: "500m"
+      command: ["/bin/sh"]
+      args: ["-c", "tail -f /dev/null"]
