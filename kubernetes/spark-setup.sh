@@ -22,11 +22,5 @@ kubectl apply -f kubernetes/spark-driver.yaml
 
 kubectl apply -f kubernetes/ingress.yaml
 
-# Flink
-
-helm repo add flink-operator https://downloads.apache.org/flink/flink-kubernetes-operator-1.16.1/
-helm install --set webhook.create=false flink-kubernetes-operator flink-operator/flink-kubernetes-operator
-
-# kubectl apply -f kubernetes/example/flink-app.yaml
 # kubectl apply -f kubernetes/example/spark-app.yaml
 # k3d cluster delete example
