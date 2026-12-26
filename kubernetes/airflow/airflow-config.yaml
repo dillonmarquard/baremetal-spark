@@ -1,0 +1,9 @@
+dags:
+  persistence:
+    enabled: false
+  gitSync:
+    enabled: true
+    repo: git@github.com:dillonmarquard/baremetal-spark.git
+    branch: main
+    subPath: kubernetes/airflow/dags          # folder inside the repo containing DAG files
+    period: 300s                              # Go duration between sync attempts
