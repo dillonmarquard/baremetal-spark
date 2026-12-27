@@ -4,6 +4,30 @@ Analytics **Spark** cluster integrated with **Apache Iceberg**, **Project Nessie
 Orchestration with **Airflow**, and Auth with **Keycloak**.   
 Supports deployment on **Docker Compose** and **Kubernetes (k3d)**.  
 
+### Feature Progress
+
+- [x] **Deployment Migration:** Kubernetes
+- [ ] **Secrets Management:** Migrate secrets to Kubernetes `Secret` objects
+
+#### Spark Cluster
+- [x] Spark with Nessie and SeaweedFS
+
+#### Flink Cluster
+- [x] Flink example job
+- [ ] Flink with Nessie and SeaweedFS
+
+#### Orchestration
+- [x] Airflow example DAG
+- [x] GitSync setup
+- [/] Airflow research *(in progress)*
+- [ ] dbt and Astronomer Cosmos integration
+
+#### Auth
+- [x] Explore auth options
+- [x] Initial Keycloak deployment
+- [ ] Integrate Keycloak with Spark, Nessie, Flink, and SeaweedFS
+
+
 ### Orchestrator
 
 | Component | Version | Documentation |
