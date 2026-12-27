@@ -120,10 +120,10 @@ spec:
           resources:
             limits:
               cpu: 2000m
-              memory: 2000Mi
+              memory: 3000Mi
             requests:
-              cpu: 500m
-              memory: 1700Mi
+              cpu: 1000m
+              memory: 2000Mi
 ---
 # This is deployment of PostgreSQL with an ephemeral storage for testing: Once the Pod stops, the data is lost.
 # For a production setup, replace it with a database setup that persists your data.
@@ -162,6 +162,13 @@ spec:
             # Using volume mount for PostgreSQL's data folder as it is otherwise not writable
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
+          resources:
+            limits:
+              cpu: 2000m
+              memory: 4000Mi
+            requests:
+              cpu: 1000m
+              memory: 2000Mi
       volumes:
         - name: postgres-data
           emptyDir: {}

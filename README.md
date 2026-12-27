@@ -1,7 +1,8 @@
 # baremetal-spark
 
-Apache Spark cluster integrated with **Apache Iceberg**, **Project Nessie**, and **SeaweedFS**.  
-Supports deployment on **Docker Compose** and **Kubernetes (k3d)**.
+Analytics **Spark** cluster integrated with **Apache Iceberg**, **Project Nessie**, and **SeaweedFS**.  
+Orchestration with **Airflow**, and Auth with **Keycloak**.   
+Supports deployment on **Docker Compose** and **Kubernetes (k3d)**.  
 
 ### Orchestrator
 

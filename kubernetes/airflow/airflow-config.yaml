@@ -1,9 +1,17 @@
+images:
+  airflow:
+    repository: example-airflow # Must import image into cluster with k3d (see airflow-setup.sh)
+    tag: "3.4.1"
+    pullPolicy: IfNotPresent
+
+executor: CeleryExecutor # LocalExecutor, CeleryExecutor, KubernetesExecutor, CeleryKubernetesExecutor
+
 dags:
   persistence:
     enabled: false
   gitSync:
     enabled: true
-    repo: git@github.com:dillonmarquard/baremetal-spark.git
+    repo: https://github.com/dillonmarquard/baremetal-spark.git
     branch: main
-    subPath: kubernetes/airflow/dags          # folder inside the repo containing DAG files
-    period: 300s                              # Go duration between sync attempts
+    subPath: kubernetes/airflow/dags
+    period: 300s
